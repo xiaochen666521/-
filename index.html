@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>王者荣耀风格的简易MOBA原型</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header class="hud">
+        <div class="score">
+          <span class="team blue">蓝色方</span>
+          <span id="blue-score">英雄 0 K / 0 D</span>
+        </div>
+        <div class="timer" id="game-timer">00:00</div>
+        <div class="score">
+          <span id="red-score">英雄 0 K / 0 D</span>
+          <span class="team red">红色方</span>
+        </div>
+      </header>
+      <canvas id="game-canvas" width="960" height="540"></canvas>
+      <section class="panels">
+        <article class="panel">
+          <h2>操作说明</h2>
+          <ul>
+            <li><strong>W / A / S / D</strong>：移动</li>
+            <li><strong>空格</strong>：普通攻击（远程）</li>
+            <li><strong>E</strong>：冲刺技能（近身脱战）</li>
+            <li><strong>Shift</strong>：切换目标优先级（英雄/小兵）</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h2>胜利条件</h2>
+          <p>摧毁敌方水晶或击杀敌方英雄 5 次。</p>
+        </article>
+      </section>
+    </main>
+
+    <div id="overlay" class="overlay hidden">
+      <div class="overlay-content">
+        <h1 id="overlay-title"></h1>
+        <p id="overlay-message"></p>
+        <button id="restart-button">重新开始</button>
+      </div>
+    </div>
+
+    <script src="game.js" defer></script>
+  </body>
+</html>
