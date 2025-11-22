@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>贪吃蛇大作战</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🐍 贪吃蛇大作战</h1>
+      <div class="connection-status" id="connectionStatus">未连接</div>
+    </div>
+
+    <div class="main-content">
+      <div class="game-area">
+        <canvas id="gameCanvas" width="800" height="800"></canvas>
+        <div class="loading" id="loadingScreen">连接中...</div>
+      </div>
+
+      <div class="sidebar">
+        <div class="player-info">
+          <h3>玩家信息</h3>
+          <div class="player-stats" id="playerStats">
+            <div class="stat">
+              <span class="label">状态:</span>
+              <span class="value" id="playerStatus">未连接</span>
+            </div>
+            <div class="stat">
+              <span class="label">长度:</span>
+              <span class="value" id="playerLength">0</span>
+            </div>
+            <div class="stat">
+              <span class="label">分数:</span>
+              <span class="value" id="playerScore">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="leaderboard">
+          <h3>排行榜</h3>
+          <div class="leaderboard-list" id="leaderboard">
+            <div class="empty-state">等待玩家加入...</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <h3>控制方式</h3>
+          <ul>
+            <li>方向键 ↑↓←→ 移动</li>
+            <li>W A S D 移动</li>
+            <li>鼠标点击 选择方向</li>
+          </ul>
+        </div>
+
+        <div class="game-info">
+          <h3>游戏规则</h3>
+          <ul>
+            <li>吃食物增长长度</li>
+            <li>不要撞到自己</li>
+            <li>不要撞到其他蛇</li>
+            <li>最后存活者为赢家</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="join-panel" id="joinPanel">
+      <div class="join-content">
+        <h2>进入游戏</h2>
+        <input type="text" id="playerNameInput" placeholder="输入你的名字" maxlength="20">
+        <button id="joinButton">加入游戏</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
